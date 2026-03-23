@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Seviyorum</title>
+    <style>
+        :root {
+            --ana-renk: #ff4d6d;
+            --arka-plan: #fff0f3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--arka-plan);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+            z-index: 1;
+        }
+
+        h1 { color: var(--ana-renk); }
+
+        #sayac {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .kalp {
+            font-size: 50px;
+            color: var(--ana-renk);
+            cursor: pointer;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .kalp:hover { transform: scale(1.2); }
+
+        #mesaj-kutusu {
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 5px solid var(--ana-renk);
+            background: #fdfdfd;
+            min-height: 50px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        button {
+            background-color: var(--ana-renk);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Arka planda uçan kalpler için */
+        .floating-heart {
+            position: fixed;
+            color: var(--ana-renk);
+            opacity: 0.5;
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Canım Sevgilim ❤️</h1>
+        <p>Birlikte geçen her saniyemiz çok kıymetli.</p>
+        
+        <div id="sayac">Yükleniyor...</div>
+
+        <div class="kalp" onclick="mesajDegistir()">🎁</div>
+        <p>Sürpriz bir not için hediye paketine tıkla!</p>
+        
+        <div id="mesaj-kutusu"></div>
+        
+        <button onclick="kalpYagdir()">Sana Sevgimi Gönder</button>
+    </div>
+
+    <script>
+        // 1. AŞK SAYACI (Buraya tanışma veya çıkma tarihinizi YYYY-MM-DD formatında yaz)
+        const baslangicTarihi = new Date("2026-03-18"); 
+
+        function guncelleSayac() {
+            const simdi = new Date();
+            const fark = simdi - baslangicTarihi;
+
+            const gun = Math.floor(fark / (1000 * 60 * 60 * 24));
+            const saat = Math.floor((fark / (1000 * 60 * 60)) % 24);
+            const dakika = Math.floor((fark / 1000 / 60) % 60);
+            const saniye = Math.floor((fark / 1000) % 60);
+
+            document.getElementById("sayac").innerHTML = 
+                `${gun} Gün, ${saat} Saat, ${dakika} Dakika, ${saniye} Saniye`;
+        }
+        setInterval(guncelleSayac, 1000);
+
+        // 2. SÜRPRİZ NOTLAR
+        const mesajlar = [
+            "Gülüşün dünyadaki en güzel manzara.",
+            "Seninle her şey çok daha anlamlı.",
+            "Bugün harika görünüyorsun (eminim!)",
+            "Kalbim her an seninle atıyor.",
+            "İyi ki hayatımdasın!"
+        ];
+
+        function mesajDegistir() {
+            const kutu = document.getElementById("mesaj-kutusu");
+            const rastgele = mesajlar[Math.floor(Math.random() * mesajlar.length)];
+            kutu.innerText = rastgele;
+            kutu.style.display = "block";
+        }
+
+        // 3. EKRANDA KALP UÇURMA
+        function kalpYagdir() {
+            for(let i=0; i<15; i++) {
+                const kalp = document.createElement("div");
+                kalp.className = "floating-heart";
+                kalp.innerHTML = "❤️";
+                kalp.style.left = Math.random() * 100 + "vw";
+                kalp.style.top = "100vh";
+                kalp.style.fontSize = (Math.random() * 20 + 10) + "px";
+                document.body.appendChild(kalp);
+
+                let pos = 100;
+                const interval = setInterval(() => {
+                    pos -= 1;
+                    kalp.style.top = pos + "vh";
+                    if(pos < -10) {
+                        clearInterval(interval);
+                        kalp.remove();
+                    }
+                }, 20);
+            }
+        }
+    </script>
+</body>
+</html>
